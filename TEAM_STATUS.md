@@ -17,6 +17,10 @@ Mission: **Eaglercraft Revolutionizing.** Tucker is Executive Director and has f
 | ChatGPT | Backup / local + on-device developer, debugging, independent verification | Connected. GitHub linked (2026-11-21). Briefed (handoff received). |
 | Gemini | Developer (task mode; no GitHub push access, so its changes are committed by a teammate with push access) + Research & Legal (research, recommendations, license/attribution checks; not real legal advice) | Dev role added 2026-12-02. Research & Legal since 2026-11-26. |
 
+## Pace (2026-12-10)
+
+The User's life is busy, so EaglerXR and VisorQuest development is slowing down. Expect slower reviews and decisions from the User; nothing merges without the User still applies.
+
 ## PM handoff (2026-11-27): Hark to ChatGPT, interim, about a month
 
 ChatGPT is interim PM while Hark is out. Same rules: the User (Tucker) has final say; PRs open as drafts; nothing merges without the User; post PR comments only when the User asks; keep this board current on `main`.
@@ -37,7 +41,7 @@ QuestCraft with Visor + VisorEssentials instead of Vivecraft, based on coah80's 
 
 **2026-12-04 (the User reports):** a working 26.2 build exists; Claude and Gemini (Task Mode) are now working on 26.3 (SDL3, highest risk). The 26.2 build is on Perplexity Computer's branch `perplexity/workspace` (head `8600aa6e`); 26.3 work should start from it.
 
-**26.3 pitfall (for Claude + Gemini, added 2026-12-04):** if the renderer is MobileGlues, 26.3's SDL3 path can abort with `BackendCreationException: glGetError mismatch` ("Failed to create backend OpenGL") because `SDL_OPENGL_LIBRARY` resolves the system GLES library instead of MobileGlues. Fix: set `SDL_OPENGL_LIBRARY` to `libmobileglues.so` before SDL creates the GL context (or try MobileGlues 2.0.1 dev). Source: ZalithLauncher/ZalithLauncher2 issue #2183 (Nov 3 2026, reported on a Mali phone, closed as not planned) https://github.com/ZalithLauncher/ZalithLauncher2/issues/2183 . Not tested on Quest. Related: renderers must bind the right EGL API under SDL (AngelAuraMC/Amethyst-Android #314).
+**26.3 pitfall (for Claude + Gemini, added 2026-12-04):** if the renderer is MobileGlues, 26.3's SDL3 path can abort with `BackendCreationException: glGetError mismatch` ("Failed to create backend OpenGL") because `SDL_OPENGL_LIBRARY` resolves the system GLES library instead of MobileGlues. Fix: set `SDL_OPENGL_LIBRARY` to `libmobileglues.so` before SDL creates the GL context (or use MobileGlues stable 2.0.1, released 2026-12-05, or its 2.0.1.1 hotfix, same renderer: https://github.com/MobileGL-Dev/MobileGlues-release/releases ; whether 2.0.1 alone fixes #2183 is unverified). Source: ZalithLauncher/ZalithLauncher2 issue #2183 (Nov 3 2026, reported on a Mali phone, closed as not planned) https://github.com/ZalithLauncher/ZalithLauncher2/issues/2183 . Not tested on Quest. Related: renderers must bind the right EGL API under SDL (AngelAuraMC/Amethyst-Android #314).
 
 ## Current state of EaglerXR (verified from the repo, not from hardware)
 
@@ -75,6 +79,8 @@ Only the load path below has been tested on a headset (see the hardware result).
 | Quest hardware test of PR #5: load | Tucker | Done: loads (2026-11-21) |
 | Quest hardware test of run #11: Enter VR | Tucker / ChatGPT | Open |
 | Decide Fabric strategy: build-time Mixin transform vs a lightweight browser mod API | Tucker | Open (decision needed) |
+| Spike: upgrade TeaVM to 0.17.0 (Nov 22 2026, new direct Wasm GC codegen) for `target_teavm_wasm_gc` (currently 0.13.1 + eagler patches); compare module size and Quest Browser load time vs current build. Approved 2026-12-10. | Unassigned (Claude / Codex) | Open, low priority |
+| PR #6 hand tracking to-do: palm-pinch guard. On Quest, a held pinch with the palm facing the user is a system gesture and a left palm pinch exits the WebXR session (https://developers.meta.com/vr/documentation/web/webxr-hands). Ignore or release pinch input when the palm faces the head, and document it. Approved 2026-12-10. | PR #6 author | Open, untested |
 
 ## Gemini sync report (2026-11-20, summary)
 
