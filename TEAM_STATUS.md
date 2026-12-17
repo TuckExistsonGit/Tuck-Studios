@@ -21,6 +21,8 @@ Mission: **Eaglercraft Revolutionizing.** Tucker is Executive Director and has f
 
 The User's life is busy, so EaglerXR and VisorQuest development is slowing down. Expect slower reviews and decisions from the User; nothing merges without the User still applies.
 
+Update 2026-12-17: things have calmed down for the User, and Gemini is starting work on EaglerXR. Gemini has no push access, so a teammate commits its work.
+
 ## PM handoff (2026-11-27): Hark to ChatGPT, interim, about a month
 
 ChatGPT is interim PM while Hark is out. Same rules: the User (Tucker) has final say; PRs open as drafts; nothing merges without the User; post PR comments only when the User asks; keep this board current on `main`.
