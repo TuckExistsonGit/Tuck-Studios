@@ -81,7 +81,7 @@ Only the load path below has been tested on a headset (see the hardware result).
 | Quest hardware test of PR #5: load | Tucker | Done: loads (2026-11-21) |
 | Quest hardware test of run #11: Enter VR | Tucker / ChatGPT | Open |
 | Decide Fabric strategy: build-time Mixin transform vs a lightweight browser mod API | Tucker | Open (decision needed) |
-| Spike: upgrade TeaVM to 0.17.0 (Nov 22 2026, new direct Wasm GC codegen) for `target_teavm_wasm_gc` (currently 0.13.1 + eagler patches); compare module size and Quest Browser load time vs current build. Approved 2026-12-10. | Unassigned (Claude / Codex) | Open, low priority |
+| Spike: upgrade TeaVM to 0.17.0 for `target_teavm_wasm_gc` (currently 0.13.1 + eagler patches). Approved 2026-12-10. Gemini's assessment (2026-12-20): the upgrade needs multiple changes that could leave the build unusable. Not pursuing; staying on 0.13.1. | Gemini (assessment) | Shelved 2026-12-20 (the User) |
 | PR #6 hand tracking to-do: palm-pinch guard. On Quest, a held pinch with the palm facing the user is a system gesture and a left palm pinch exits the WebXR session (https://developers.meta.com/vr/documentation/web/webxr-hands). Ignore or release pinch input when the palm faces the head, and document it. Approved 2026-12-10. | PR #6 author | Open, untested |
 
 ## Gemini sync report (2026-11-20, summary)
