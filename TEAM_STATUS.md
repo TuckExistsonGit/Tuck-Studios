@@ -45,6 +45,10 @@ QuestCraft with Visor + VisorEssentials instead of Vivecraft, based on coah80's 
 
 **26.3 pitfall (for Claude + Gemini, added 2026-12-04):** if the renderer is MobileGlues, 26.3's SDL3 path can abort with `BackendCreationException: glGetError mismatch` ("Failed to create backend OpenGL") because `SDL_OPENGL_LIBRARY` resolves the system GLES library instead of MobileGlues. Fix: set `SDL_OPENGL_LIBRARY` to `libmobileglues.so` before SDL creates the GL context (or use MobileGlues stable 2.0.1, released 2026-12-05, or its 2.0.1.1 hotfix, same renderer: https://github.com/MobileGL-Dev/MobileGlues-release/releases ; whether 2.0.1 alone fixes #2183 is unverified). Source: ZalithLauncher/ZalithLauncher2 issue #2183 (Nov 3 2026, reported on a Mali phone, closed as not planned) https://github.com/ZalithLauncher/ZalithLauncher2/issues/2183 . Not tested on Quest. Related: renderers must bind the right EGL API under SDL (AngelAuraMC/Amethyst-Android #314).
 
+## iDroidXR (new project, added 2026-12-24)
+
+Goal: run visionOS on the Quest 3S, building on iDroid (porting Apple OSes to Android-based devices). Repo: `twanye/iDroidXR` (public, GPL-3.0, mostly C++; created 2026-12-22). Team: the User + Gemini (Gemini has no push access; a teammate pushes its source to a new branch and opens a draft PR). Hark coordinates. Status details: see the repo's README and KNOWN-ISSUES.md.
+
 ## Current state of EaglerXR (verified from the repo, not from hardware)
 
 Only the load path below has been tested on a headset (see the hardware result). "Builds" means CI compiled it and produced an artifact.
